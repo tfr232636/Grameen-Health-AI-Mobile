@@ -1,0 +1,38 @@
+﻿
+# Cloud deployment security
+.env*
+!.env.example
+*.bak
+*.log
+*.sqlite3
+*.sql
+*.dump
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local files
+media/
+logs/
+staticfiles/
+.vscode/
+.idea/
+
+# ML training artifacts
+ml_engine/datasets/
+ml_engine/processed/
+ml_engine/evaluation/
+
+# Archives
+*.zip
+*.apk
+*.csv
+*.xlsx

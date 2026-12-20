@@ -1,0 +1,94 @@
+{
+    "model_version": "general-v1",
+    "algorithm": "Gradient Boosting",
+    "created_at": "2026-12-18T16:34:54.776125+00:00",
+    "sklearn_version": "1.10.0",
+    "dataset_type": "synthetic_rule_labelled",
+    "dataset_sha256": "39522b0b74026fba05cebd363e6950953f44ba07a5ed296260d8796d56f9202a",
+    "rule_engine_sha256": "60a81eef9b48b73b6307f9578ea09bd598ff44415f53b21dba2142c59889af31",
+    "features": [
+        "age",
+        "fever",
+        "cough",
+        "breathing_problem",
+        "chest_pain",
+        "diarrhea",
+        "vomiting",
+        "headache",
+        "weakness",
+        "duration_days",
+        "temperature",
+        "has_comorbidity"
+    ],
+    "class_mapping": {
+        "0": "Low Risk",
+        "1": "Moderate Risk",
+        "2": "High Risk",
+        "3": "Emergency"
+    },
+    "temperature_unit": "Fahrenheit",
+    "missing_temperature_supported": true,
+    "training_feature_ranges": {
+        "age": {
+            "min": 18.0,
+            "max": 80.0
+        },
+        "fever": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "cough": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "breathing_problem": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "chest_pain": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "diarrhea": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "vomiting": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "headache": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "weakness": {
+            "min": 0.0,
+            "max": 1.0
+        },
+        "duration_days": {
+            "min": 1.0,
+            "max": 14.0
+        },
+        "temperature": {
+            "min": 96.0,
+            "max": 105.0
+        },
+        "has_comorbidity": {
+            "min": 0.0,
+            "max": 1.0
+        }
+    },
+    "test_metrics": {
+        "accuracy": 0.9765,
+        "balanced_accuracy": 0.9785688664740826,
+        "precision_macro": 0.9780017285958946,
+        "recall_macro": 0.9785688664740826,
+        "f1_macro": 0.9781757158728672,
+        "emergency_recall": 0.9629981024667932,
+        "high_risk_recall": 0.9697275479313825
+    },
+    "real_patient_data": false,
+    "clinical_validation": false,
+    "deployment_mode": "shadow_only",
+    "emergency_override_required": true
+}

@@ -1,0 +1,86 @@
+# Environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+local.properties
+credentials.json
+service-account*.json
+
+# Database and backups
+*.sqlite3
+*.sqlite3-*
+*.db
+*.sql
+*.dump
+*.bak
+Backups/
+release_backup/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Flutter and Android
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+.gradle/
+build/
+coverage/
+*.apk
+*.aab
+Final_Submission/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs and temporary files
+*.log
+*_inspection.txt
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Backend generated files
+backend/media/
+backend/logs/
+backend/staticfiles/
+
+# ML training artifacts
+backend/ml_engine/datasets/
+backend/ml_engine/processed/
+backend/ml_engine/evaluation/
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Local maintenance scripts
+/backend/activate_doctor.py
+/backend/assign_chw_ui_test_patient.py
+/backend/fix_*.py
+
+# Additional backup files
+*.backup
+*.backup.*
+*.old
+*.orig
+
+# Local diagnostic and manual testing scripts
+/backend/test_*.py
+/backend/verify_*.py
+/backend/diagnose_*.py
+/backend/inspect_*.py
+/mobile/test_doctor_login.py
+
