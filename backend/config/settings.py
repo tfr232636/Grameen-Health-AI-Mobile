@@ -156,8 +156,8 @@ MAILERS = {
         "OPTIONS": {
             "host": os.getenv("EMAIL_HOST", "smtp.gmail.com"),
             "port": int(os.getenv("EMAIL_PORT", "587")),
-            "username": os.environ["EMAIL_HOST_USER"],
-            "password": os.environ["EMAIL_HOST_PASSWORD"],
+            "username": os.getenv("EMAIL_HOST_USER", "")
+            "password": os.getenv("EMAIL_HOST_PASSWORD", ""),
             "use_tls": True,
             "use_ssl": False,
             "timeout": 15,
@@ -165,7 +165,7 @@ MAILERS = {
     },
 }
 
-DEFAULT_FROM_EMAIL = os.environ["DEFAULT_FROM_EMAIL"]
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@example.com")
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "apps.users.authentication.ActiveAccountJWTAuthentication",
@@ -232,3 +232,77 @@ LOGGING.setdefault("loggers", {})[
     "level": "INFO",
     "propagate": False,
 }
+# ==========================================
+# CLOUD DEPLOYMENT CONFIGURATION
+# ==========================================
+
+if os.getenv("RENDER") == "true":
+    import dj_database_url
+
+    DEBUG = False
+    SECRET_KEY = os.environ["SECRET_KEY"]
+
+    render_hostname = os.environ["RENDER_EXTERNAL_HOSTNAME"]
+
+    ALLOWED_HOSTS = [render_hostname]
+
+    CSRF_TRUSTED_ORIGINS = [
+        f"https://{render_hostname}",
+    ]
+
+    DATABASES = {
+        "default": dj_database_url.config(
+            env="DATABASE_URL",
+            conn_max_age=0,
+            ssl_require=True,
+        )
+    }
+
+    MIDDLEWARE.insert(
+        1,
+        "whitenoise.middleware.WhiteNoiseMiddleware",
+    )
+
+    STATIC_URL = "/static/"
+    STATIC_ROOT = BASE_DIR / "staticfiles"
+
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "django.core.files.storage.FileSystemStorage"
+            ),
+        },
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage."
+                "CompressedStaticFilesStorage"
+            ),
+        },
+    }
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )
+
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+    ML_SHADOW_ENABLED = (
+        os.getenv("ML_SHADOW_ENABLED", "0") == "1"
+    )
+
+    # Fail closed until cloud email is configured.
+    if not (
+        os.getenv("EMAIL_HOST_USER")
+        and os.getenv("EMAIL_HOST_PASSWORD")
+    ):
+        MAILERS = {
+            "default": {
+                "BACKEND": (
+                    "django.core.mail.backends.dummy.EmailBackend"
+                ),
+            },
+        }
