@@ -156,7 +156,7 @@ MAILERS = {
         "OPTIONS": {
             "host": os.getenv("EMAIL_HOST", "smtp.gmail.com"),
             "port": int(os.getenv("EMAIL_PORT", "587")),
-            "username": os.getenv("EMAIL_HOST_USER", "")
+            "username": os.getenv("EMAIL_HOST_USER", ""),
             "password": os.getenv("EMAIL_HOST_PASSWORD", ""),
             "use_tls": True,
             "use_ssl": False,
@@ -165,7 +165,10 @@ MAILERS = {
     },
 }
 
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@example.com")
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    "noreply@example.com",
+)
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "apps.users.authentication.ActiveAccountJWTAuthentication",
