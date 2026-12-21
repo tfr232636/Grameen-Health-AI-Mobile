@@ -309,3 +309,7 @@ if os.getenv("RENDER") == "true":
                 ),
             },
         }
+ML_SHADOW_ENABLED = os.getenv(
+    "ML_SHADOW_ENABLED",
+    "1" if DEBUG else "0",
+) == "1"
