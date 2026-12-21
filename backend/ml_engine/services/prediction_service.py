@@ -140,11 +140,18 @@ def verify_general_rule_version(metadata):
         / "general_triage_agent.py"
     )
 
-    current_hash = hashlib.sha256(
-        agent_path.read_bytes()
-    ).hexdigest()
+    raw = agent_path.read_bytes()
 
-    if current_hash != metadata["rule_engine_sha256"]:
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+
+    valid_hashes = {
+        hashlib.sha256(raw).hexdigest(),
+        hashlib.sha256(lf).hexdigest(),
+        hashlib.sha256(crlf).hexdigest(),
+    }
+
+    if metadata["rule_engine_sha256"] not in valid_hashes:
         raise PredictionSkipped("rule_engine_version_changed")
 
 
