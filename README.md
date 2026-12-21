@@ -15,6 +15,11 @@ A bilingual Android application that connects patients, Community Health Workers
 ![Localization](https://img.shields.io/badge/Language-English_%7C_Bangla-00897B)
 ![Status](https://img.shields.io/badge/Status-Academic_Prototype-64748B)
 
+[![Download Android APK](https://img.shields.io/badge/Download_APK-v1.0.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases/download/v1.0.0/Grameen_Health_AI_Cloud_Final.apk)
+
+**Android APK · Cloud Edition · 53.92 MiB**  
+[Release notes & download alternatives](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases)
+
 **Department of Information and Communication Engineering**  
 **Daffodil International University, Bangladesh**
 
@@ -308,6 +313,41 @@ These commands are provided for reproducibility; passing results are not asserte
 
 ## Android APK
 
+### Download the final application
+
+[![Download Android APK](https://img.shields.io/badge/Download_APK-v1.0.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases/download/v1.0.0/Grameen_Health_AI_Cloud_Final.apk)
+
+| Release information | Details |
+| :--- | :--- |
+| Release tag | `v1.0.0` |
+| APK filename | `Grameen_Health_AI_Cloud_Final.apk` |
+| File size | 53.92 MiB |
+| Platform | Android |
+| Edition | Final Capstone Release (Cloud Edition) |
+| Languages | English and Bangla |
+
+[Direct APK download](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases/download/v1.0.0/Grameen_Health_AI_Cloud_Final.apk) · [All GitHub releases](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases)
+
+The download links become available when the release is published with the specified APK attachment.
+
+**SHA-256 checksum** (for the supplied final APK):
+
+```text
+c6527cfcee822afbc7d8355d88d54b8966e6da6c9f3afc55ef67795796421615
+```
+
+### Install on an Android device
+
+1. Download the APK from the official repository release.
+2. Open the downloaded file on an Android device.
+3. If Android requests permission to install from the selected source, review the prompt and allow installation only for this trusted file.
+4. Launch Grameen Health AI and select English or Bangla.
+5. Connect the device to the internet and sign in using an authorized account.
+
+No Flutter SDK or development environment is necessary to install the compiled APK. The cloud edition is intended to connect to a hosted backend. Login and other server-dependent features require that the backend is reachable and correctly configured. The APK does not contain the Django server or PostgreSQL database.
+
+### Build from source (for developers)
+
 To build an Android APK from the `mobile/` directory:
 
 ```powershell
@@ -320,9 +360,7 @@ Replace the example address with a verified HTTPS backend URL. The generated APK
 mobile/build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Check the [GitHub Releases page](https://github.com/tfr232636/Grameen-Health-AI-Mobile/releases) for published builds, if available.
-
-Before sharing an APK, verify installation, API connectivity, login, localization and the configured Android signing profile. A standalone APK does not automatically include the Django server or PostgreSQL database.
+Before distributing a build, verify installation, API connectivity, login, localization and the configured Android signing profile.
 
 ## Security and privacy
 
